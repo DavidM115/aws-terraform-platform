@@ -3,7 +3,7 @@ data "aws_availability_zones" "available" {
   state = "available"
 }
 
-# Create a VPC with a /16 CIDR (default)
+# Create a VPC
 resource "aws_vpc" "main" {
   cidr_block = var.vpc_cidr
 
@@ -12,8 +12,7 @@ resource "aws_vpc" "main" {
   enable_dns_support   = true
 
   tags = {
-    Name        = "${var.project}-${var.environment}-vpc"
-    Environment = var.environment
+    Name = "${var.project}-${var.environment}-vpc"
   }
 }
 

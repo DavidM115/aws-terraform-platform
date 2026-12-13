@@ -1,0 +1,8 @@
+framework:
+  - terraform
+directory:
+  - bootstrap
+  - modules
+  - envs
+compact: true
+quiet: true

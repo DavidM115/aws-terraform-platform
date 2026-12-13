@@ -10,6 +10,10 @@ locals {
 # ---------------------------------------------------------------------------
 resource "aws_s3_bucket" "state" {
   bucket = local.state_bucket_name
+  #checkov:skip=CKV_AWS_145:SSE-S3 by design, KMS adds cost and key policy work (decisions.md)
+  #checkov:skip=CKV_AWS_144:Single-region lab, replication doubles storage cost
+  #checkov:skip=CKV2_AWS_62:No consumer for bucket events yet
+  #checkov:skip=CKV_AWS_18:Logs bucket cannot log to itself, access logging out of lab scope
 
   # To prevent accidental deletion
   # Losing it means losing the state for every environment.

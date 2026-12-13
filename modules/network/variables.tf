@@ -1,7 +1,16 @@
 variable "vpc_cidr" {
   type        = string
-  description = "The CIDR block for the VPC"
-  default     = "10.0.0.0/16"
+  description = "A /16 cidr block from which the subnets are derived from."
+
+  validation {
+    # Host 0 exists in every range
+    condition = can(cidrhost(var.vpc_cidr, 0)) ? (
+      tonumber(split("/", var.vpc_cidr)[1]) == 16 &&
+      startswith(cidrhost(var.vpc_cidr, 0), "10.") &&
+      cidrhost(var.vpc_cidr, 0) == split("/", var.vpc_cidr)[0]
+    ) : false
+    error_message = "Must be a valid /16 network address (no host bits) inside 10.0.0.0/8 (for example 10.1.0.0/16) since the module's subnet math adds 8 bits to make /24 subnets."
+  }
 }
 
 variable "project" {
