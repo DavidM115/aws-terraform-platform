@@ -4,6 +4,11 @@ variable "aws_region" {
   default     = "us-west-2"
 }
 
+variable "vpc_cidr" {
+  type        = string
+  description = "The CIDR block for the environment's VPC."
+}
+
 variable "project" {
   description = "Short project name, used as a prefix in resource names."
   type        = string

@@ -1,6 +1,7 @@
 module "network" {
   source             = "../../modules/network"
   project            = var.project
+  vpc_cidr           = var.vpc_cidr
   environment        = var.environment
   single_nat_gateway = var.single_nat_gateway
 
