@@ -5,4 +5,4 @@ directory:
   - modules
   - envs
 compact: true
-quiet: true
+
