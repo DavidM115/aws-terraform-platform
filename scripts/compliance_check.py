@@ -705,9 +705,9 @@ def main(argv=None):
     current_profile = session.profile_name
 
     print("---- AWS Compliance Check Report ----")
-    print(f"/tAccount ID:  {identity['Account']}")
-    print(f"/tCurrent profile:   {current_profile}")
-    print(f"/tCurrent Region:  {current_region}/n")
+    print(f"\tAccount ID:  {identity['Account']}")
+    print(f"\tCurrent profile:   {current_profile}")
+    print(f"\tCurrent Region:  {current_region}\n")
 
     # Run compliance checks
     ok = run_checks(clients, args.env, CHECKS)  # pass CHECKS explicitly, at call time
