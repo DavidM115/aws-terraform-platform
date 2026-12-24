@@ -1,6 +1,7 @@
 boto3
 pytest
-moto
 ruff
 checkov
 pre-commit
+boto3-stubs[ec2,s3]
+moto[ec2,s3]

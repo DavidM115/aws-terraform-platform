@@ -8,3 +8,5 @@ tfplan
 terraform.tfvars
 backend.hcl
 .env
+checkov.json
+.vscode/
