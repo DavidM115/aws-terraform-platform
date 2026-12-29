@@ -46,32 +46,7 @@ Many cloud incidents begin with ordinary mistakes: an open port, a public bucket
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    admin([Administrator]) -->|Session Manager| ssm[AWS Systems Manager]
-    internet((Internet))
-
-    subgraph vpc["VPC 10.0.0.0/16, us-west-2"]
-        igw[Internet Gateway]
-        subgraph az1["Availability Zone 1"]
-            pub1["Public subnet 10.0.0.0/24<br/>NAT Gateway"]
-            priv1["Private subnet 10.0.10.0/24<br/>EC2: no public IP"]
-        end
-        subgraph az2["Availability Zone 2"]
-            pub2["Public subnet 10.0.1.0/24"]
-            priv2["Private subnet 10.0.11.0/24"]
-        end
-        s3ep[S3 gateway endpoint]
-    end
-
-    priv1 -->|HTTPS only| pub1
-    pub1 --> igw --> internet
-    pub1 -.->|agent connects outbound| ssm
-    priv1 -.-> s3ep
-    priv2 -.-> s3ep
-    vpc -->|Flow Logs| logs[(Logs bucket)]
-    backups[(Backups bucket)]
-```
+![AWS Architecture](screenshots/aws-terraform-platform-architecture.svg)
 
 **Data flow:** an administrator uses Session Manager, and the instance's SSM agent connects **outbound**, so no inbound port is needed. Outbound HTTPS leaves through the NAT gateway, S3 traffic uses the gateway endpoint, and VPC Flow Logs are written to the logs bucket.
 
@@ -141,9 +116,8 @@ terraform apply -var-file=dev.tfvars
 cd ../..
 ```
 
-<!-- Screenshot 1: add the file, then remove these comment markers
+
 ![Terraform apply completed](screenshots/01_terraform_apply.png)
--->
 
 ### 4. Verify the live environment
 
@@ -154,9 +128,8 @@ echo $?   # 0 = all checks passed
 
 The script fails closed: missing resources or API errors count as failures. If S3 checks pass but EC2 and VPC checks fail, check your region.
 
-<!-- Screenshot 2: add the file, then remove these comment markers
+
 ![Compliance report with all checks passing](screenshots/02_compliance_pass.png)
--->
 
 ### 5. Prove the check can fail
 
@@ -168,9 +141,8 @@ python scripts/compliance_check.py --env dev; echo $?
 aws ec2 revoke-security-group-ingress --group-id <sg-id> --protocol tcp --port 22 --cidr 0.0.0.0/0
 ```
 
-<!-- Screenshot 3: add the file, then remove these comment markers
+
 ![Compliance report catching an open inbound rule](screenshots/03_compliance_fail.png)
--->
 
 ### 6. Prove it is repeatable
 
@@ -186,14 +158,7 @@ On `dev`, this passed again with no manual steps.
 
 ### 7. Test and scan
 
-```mermaid
-flowchart LR
-    code[Terraform and Python] --> hooks["pre-commit<br/>fmt, ruff, TruffleHog"]
-    hooks --> gh["GitHub Actions<br/>secret scan"]
-    code --> ck[Checkov]
-    code --> tests["pytest with moto<br/>no AWS account needed"]
-    deploy[Deployed dev] --> comp[compliance_check.py]
-```
+![Test and Scan Architecture](screenshots/aws-terraform-platform-test-scan.svg)
 
 ```bash
 pytest    # mocked AWS, no account needed
