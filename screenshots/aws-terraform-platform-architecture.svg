@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1080" width="1100" height="1080" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#34a853"/></marker>
+  <marker id="arrowPurple" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#9c27b0"/></marker>
+  <marker id="arrowGrey" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#8a97b3"/></marker>
+  <marker id="arrowDark" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#24292f"/></marker>
+</defs>
+<rect width="1100" height="1080" rx="14" fill="#f4f6fb"/>
+<text x="550" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1a2340">AWS Terraform Platform — Secure, Verifiable Infrastructure</text>
+<text x="550" y="55" text-anchor="middle" font-size="11" fill="#5a6a8a">AWS us-west-2 · Terraform · Private-by-default networking · Python compliance verification</text>
+
+<!-- Operator and management plane -->
+<rect x="28" y="76" width="250" height="116" rx="9" fill="#fff" stroke="#9c27b0" stroke-width="2"/>
+<rect x="28" y="76" width="250" height="26" rx="9" fill="#9c27b0"/><rect x="28" y="91" width="250" height="11" fill="#9c27b0"/>
+<text x="153" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Administrator</text>
+<text x="42" y="122" font-size="9.5" font-weight="700" fill="#1a2340">AWS CLI / Session Manager</text>
+<text x="42" y="139" font-size="9" fill="#444">Authenticated AWS session</text>
+<text x="42" y="157" font-size="8.5" fill="#777">Shell access without inbound SSH</text>
+<rect x="330" y="76" width="270" height="116" rx="9" fill="#fff" stroke="#4285f4" stroke-width="2"/>
+<rect x="330" y="76" width="270" height="26" rx="9" fill="#4285f4"/><rect x="330" y="91" width="270" height="11" fill="#4285f4"/>
+<text x="465" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">AWS Systems Manager</text>
+<text x="345" y="123" font-size="9.5" font-weight="700" fill="#1a2340">Session Manager</text>
+<text x="345" y="141" font-size="9" fill="#444">Managed instance access</text>
+<text x="345" y="159" font-size="8.5" fill="#777">SSM agent initiates outbound connection</text>
+<line x1="278" y1="132" x2="328" y2="132" stroke="#9c27b0" stroke-width="1.6" marker-end="url(#arrowPurple)"/>
+<text x="303" y="122" text-anchor="middle" font-size="7.8" fill="#9c27b0">Session</text>
+
+<rect x="650" y="76" width="420" height="116" rx="9" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="650" y="76" width="420" height="26" rx="9" fill="#333"/><rect x="650" y="91" width="420" height="11" fill="#333"/>
+<text x="860" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Terraform Bootstrap — Remote State &amp; Budget</text>
+<text x="666" y="123" font-size="9.5" font-weight="700" fill="#1a2340">State bucket</text><text x="754" y="123" font-size="9" fill="#444">S3 · versioning · native locking · prevent_destroy</text>
+<text x="666" y="141" font-size="9.5" font-weight="700" fill="#1a2340">Budget</text><text x="720" y="141" font-size="9" fill="#444">Monthly cost alert by email</text>
+<text x="666" y="163" font-size="8.5" fill="#777">Bootstrap resources persist when dev is destroyed</text>
+
+<!-- VPC boundary -->
+<rect x="28" y="220" width="1042" height="560" rx="15" fill="#e8f0fe" stroke="#4285f4" stroke-width="2" stroke-dasharray="8,4"/>
+<text x="48" y="246" font-size="14" font-weight="700" fill="#1a73e8">AWS VPC — 10.0.0.0/16 · us-west-2</text>
+<rect x="52" y="262" width="994" height="488" rx="11" fill="#dce8fd" stroke="#5a9cf5" stroke-width="1.5" stroke-dasharray="6,3"/>
+<text x="70" y="284" font-size="11" font-weight="700" fill="#1a73e8">Network resources and subnets</text>
+
+<!-- AZ boundaries -->
+<rect x="72" y="302" width="455" height="420" rx="10" fill="#c8ddfb" stroke="#4285f4" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="90" y="324" font-size="11" font-weight="700" fill="#1a73e8">Availability Zone 1</text>
+<rect x="548" y="302" width="478" height="420" rx="10" fill="#c8ddfb" stroke="#4285f4" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="566" y="324" font-size="11" font-weight="700" fill="#1a73e8">Availability Zone 2</text>
+
+<!-- AZ1 public subnet -->
+<rect x="92" y="340" width="198" height="140" rx="8" fill="#fff" stroke="#34a853" stroke-width="1.8"/>
+<rect x="92" y="340" width="198" height="24" rx="8" fill="#34a853"/><rect x="92" y="354" width="198" height="10" fill="#34a853"/>
+<text x="191" y="357" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Public subnet</text>
+<text x="106" y="384" font-size="9" font-weight="700" fill="#1a2340">10.0.0.0/24</text>
+<rect x="112" y="398" width="158" height="54" rx="6" fill="#f7fbf8" stroke="#34a853" stroke-width="1.3"/>
+<text x="191" y="420" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1a2340">NAT Gateway</text>
+<text x="191" y="437" text-anchor="middle" font-size="8.5" fill="#555">Outbound internet path</text>
+
+<!-- AZ1 private -->
+<rect x="312" y="340" width="195" height="140" rx="8" fill="#fff" stroke="#4285f4" stroke-width="1.8"/>
+<rect x="312" y="340" width="195" height="24" rx="8" fill="#4285f4"/><rect x="312" y="354" width="195" height="10" fill="#4285f4"/>
+<text x="409" y="357" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Private subnet</text>
+<text x="326" y="384" font-size="9" font-weight="700" fill="#1a2340">10.0.10.0/24</text>
+<rect x="330" y="398" width="159" height="62" rx="6" fill="#f7faff" stroke="#4285f4" stroke-width="1.3"/>
+<text x="409" y="419" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1a2340">EC2 instance</text>
+<text x="409" y="435" text-anchor="middle" font-size="8.5" fill="#444">Amazon Linux 2023</text>
+<text x="409" y="449" text-anchor="middle" font-size="8" fill="#777">No public IP · IMDSv2</text>
+
+<!-- AZ2 subnets -->
+<rect x="568" y="340" width="198" height="140" rx="8" fill="#fff" stroke="#34a853" stroke-width="1.8"/>
+<rect x="568" y="340" width="198" height="24" rx="8" fill="#34a853"/><rect x="568" y="354" width="198" height="10" fill="#34a853"/>
+<text x="667" y="357" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Public subnet</text>
+<text x="582" y="384" font-size="9" font-weight="700" fill="#1a2340">10.0.1.0/24</text>
+<text x="667" y="421" text-anchor="middle" font-size="9" fill="#555">No additional resource</text>
+<rect x="788" y="340" width="218" height="140" rx="8" fill="#fff" stroke="#4285f4" stroke-width="1.8"/>
+<rect x="788" y="340" width="218" height="24" rx="8" fill="#4285f4"/><rect x="788" y="354" width="218" height="10" fill="#4285f4"/>
+<text x="897" y="357" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Private subnet</text>
+<text x="802" y="384" font-size="9" font-weight="700" fill="#1a2340">10.0.11.0/24</text>
+<text x="897" y="421" text-anchor="middle" font-size="9" fill="#555">No EC2 specified</text>
+
+<!-- Network gateway and endpoint -->
+<rect x="92" y="516" width="198" height="68" rx="7" fill="#fff" stroke="#34a853" stroke-width="1.5"/>
+<text x="191" y="540" text-anchor="middle" font-size="10" font-weight="700" fill="#1a2340">Internet Gateway</text>
+<text x="191" y="558" text-anchor="middle" font-size="8.5" fill="#555">VPC internet attachment</text>
+<circle cx="191" cy="632" r="31" fill="#fff" stroke="#8a97b3" stroke-width="1.5"/>
+<text x="191" y="628" text-anchor="middle" font-size="9" font-weight="700" fill="#1a2340">Internet</text>
+<text x="191" y="642" text-anchor="middle" font-size="8" fill="#555">external</text>
+<rect x="354" y="536" width="290" height="70" rx="7" fill="#fff" stroke="#4285f4" stroke-width="1.5"/>
+<text x="499" y="560" text-anchor="middle" font-size="10" font-weight="700" fill="#1a2340">S3 Gateway Endpoint</text>
+<text x="499" y="578" text-anchor="middle" font-size="8.5" fill="#555">Private subnet S3 access path</text>
+<text x="499" y="592" text-anchor="middle" font-size="8" fill="#777">Gateway endpoint</text>
+
+<!-- arrows networking -->
+<path d="M312 430 L292 430" fill="none" stroke="#34a853" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+<text x="302" y="418" text-anchor="middle" font-size="7.8" fill="#34a853">HTTPS</text>
+<path d="M191 480 L191 514" fill="none" stroke="#34a853" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+<path d="M191 584 L191 599" fill="none" stroke="#34a853" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+<path d="M409 460 L409 510 L455 510 L455 534" fill="none" stroke="#4285f4" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowGrey)"/>
+<path d="M897 480 L897 570 L646 570" fill="none" stroke="#4285f4" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowGrey)"/>
+<path d="M290 430 L302 430" fill="none" stroke="#34a853" stroke-width="1.4"/>
+<!-- SSM outbound agent path, routed above AZs -->
+<path d="M409 398 L409 292 L465 292 L465 194" fill="none" stroke="#9c27b0" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowPurple)"/>
+<text x="476" y="276" font-size="8" fill="#9c27b0">SSM agent outbound</text>
+<!-- Flow logs to bucket, routed outside VPC -->
+<rect x="800" y="812" width="246" height="76" rx="8" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<rect x="800" y="812" width="246" height="24" rx="8" fill="#333"/><rect x="800" y="826" width="246" height="10" fill="#333"/>
+<text x="923" y="829" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Logs S3 bucket</text>
+<text x="814" y="855" font-size="8.5" fill="#444">VPC Flow Logs destination</text>
+<text x="814" y="871" font-size="8" fill="#777">Lifecycle expiry</text>
+<path d="M1046 760 L1078 760 L1078 850 L1048 850" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arrowDark)"/>
+<text x="1060" y="802" text-anchor="end" font-size="8" fill="#333">Flow Logs</text>
+
+<!-- Backups bucket -->
+<rect x="536" y="812" width="236" height="76" rx="8" fill="#fff" stroke="#333" stroke-width="1.8"/>
+<rect x="536" y="812" width="236" height="24" rx="8" fill="#333"/><rect x="536" y="826" width="236" height="10" fill="#333"/>
+<text x="654" y="829" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Backups S3 bucket</text>
+<text x="550" y="855" font-size="8.5" fill="#444">Versioning enabled</text>
+<text x="550" y="871" font-size="8" fill="#777">Old versions expire automatically</text>
+
+<!-- Engineering / verification strip -->
+<rect x="28" y="910" width="1042" height="142" rx="12" fill="#fff" stroke="#8a97b3" stroke-width="1.5" stroke-dasharray="6,3"/>
+<text x="46" y="934" font-size="12" font-weight="700" fill="#4a5470">Engineering, CI &amp; verification (repository workflows)</text>
+<rect x="48" y="950" width="220" height="78" rx="7" fill="#fff" stroke="#24292f" stroke-width="1.5"/>
+<rect x="48" y="950" width="220" height="22" rx="7" fill="#24292f"/><rect x="48" y="963" width="220" height="9" fill="#24292f"/>
+<text x="158" y="966" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Terraform &amp; Python code</text>
+<text x="62" y="991" font-size="8.5" fill="#444">Reusable Terraform modules</text><text x="62" y="1007" font-size="8.5" fill="#444">boto3 compliance_check.py</text>
+<rect x="302" y="950" width="220" height="78" rx="7" fill="#fff" stroke="#9c27b0" stroke-width="1.5"/>
+<rect x="302" y="950" width="220" height="22" rx="7" fill="#9c27b0"/><rect x="302" y="963" width="220" height="9" fill="#9c27b0"/>
+<text x="412" y="966" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">pre-commit</text>
+<text x="316" y="991" font-size="8.5" fill="#444">Terraform fmt · Ruff</text><text x="316" y="1007" font-size="8.5" fill="#444">TruffleHog secret scan</text>
+<rect x="556" y="950" width="220" height="78" rx="7" fill="#fff" stroke="#24292f" stroke-width="1.5"/>
+<rect x="556" y="950" width="220" height="22" rx="7" fill="#24292f"/><rect x="556" y="963" width="220" height="9" fill="#24292f"/>
+<text x="666" y="966" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">GitHub Actions</text>
+<text x="570" y="991" font-size="8.5" fill="#444">Secret scanning workflow built</text><text x="570" y="1007" font-size="8" fill="#777">OIDC plan/apply pipeline in progress</text>
+<rect x="810" y="950" width="240" height="78" rx="7" fill="#fff" stroke="#4285f4" stroke-width="1.5"/>
+<rect x="810" y="950" width="240" height="22" rx="7" fill="#4285f4"/><rect x="810" y="963" width="240" height="9" fill="#4285f4"/>
+<text x="930" y="966" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Static analysis &amp; tests</text>
+<text x="824" y="991" font-size="8.5" fill="#444">Checkov · pytest with moto</text><text x="824" y="1007" font-size="8" fill="#777">Compliance script verifies live dev</text>
+<line x1="268" y1="989" x2="300" y2="989" stroke="#8a97b3" stroke-width="1.5" marker-end="url(#arrowGrey)"/>
+<line x1="522" y1="989" x2="554" y2="989" stroke="#8a97b3" stroke-width="1.5" marker-end="url(#arrowGrey)"/>
+<line x1="776" y1="989" x2="808" y2="989" stroke="#8a97b3" stroke-width="1.5" marker-end="url(#arrowGrey)"/>
+
+<!-- Legend -->
+<text x="36" y="1068" font-size="8" fill="#777">Solid arrows: documented access / traffic paths · Dashed arrows: outbound agent or endpoint paths · Dashed boundaries: logical network / grouping</text>
+</svg>
